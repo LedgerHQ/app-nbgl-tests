@@ -9,9 +9,16 @@ name: Build and run functional tests using ragger through reusable workflow
 # While the test part of this workflow is optional, having functional testing on your application is mandatory and this workflow and
 # tooling environment is meant to be easy to use and adapt after forking your application
 
+run-name: ${{ inputs.sdk_reference && format('Functional tests on SDK {0}', inputs.sdk_reference) || '' }}
+
 on:
   workflow_dispatch:
     inputs:
+      sdk_reference:
+        type: string
+        required: false
+        default: ''
+        description: Public C SDK ref to build with, e.g. origin/master (empty for the app-builder image SDK).
       golden_run:
         type: choice
         required: true
@@ -33,6 +40,7 @@ jobs:
     uses: LedgerHQ/ledger-app-workflows/.github/workflows/reusable_build.yml@v1
     with:
       upload_app_binaries_artifact: "compiled_app_binaries"
+      sdk_reference: ${{ inputs.sdk_reference }}
 
   build_application_demo:
     name: Build demo application using the reusable workflow
@@ -40,6 +48,7 @@ jobs:
     with:
       upload_app_binaries_artifact: "compiled_app_binaries_demo"
       flags: "COIN=demo"
+      sdk_reference: ${{ inputs.sdk_reference }}
 
   ragger_tests:
     name: Run standalone ragger tests using the reusable workflow

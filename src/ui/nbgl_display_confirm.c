@@ -19,6 +19,7 @@
 #include "io.h"
 #include "display.h"
 #include "status_words.h"
+#include "menu.h"
 
 static void callback(void) {
     nbgl_useCaseStatus("Message OK", true, ui_menu_main);
@@ -27,5 +28,15 @@ static void callback(void) {
 int ui_display_confirm() {
     nbgl_useCaseConfirm("Do you confirm", "This message ?", "Confirm", "Cancel", callback);
     io_send_sw(SWO_SUCCESS);
+    return 0;
+}
+
+int ui_display_status_description(bool is_success) {
+    io_send_sw(SWO_SUCCESS);
+    nbgl_useCaseStatusWithDescription(
+        is_success ? "Account registered" : "Registration failed",
+        is_success ? "You can now use it to receive NBT." : "Check the address and try again.",
+        is_success,
+        ui_menu_main);
     return 0;
 }

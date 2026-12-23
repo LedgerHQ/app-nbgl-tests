@@ -18,6 +18,16 @@ class P1(IntEnum):
     # Parameter 1 for advanced streaming review Web3 Checks warning.
     P1_W3C_NO_THREAT = 0x00
     P1_W3C_THREAT_DETECTED = 0x01
+    # Parameter 1 for keyboard.
+    P1_KEYBOARD_BUTTON = 0x00
+    P1_KEYBOARD_SUGGESTIONS = 0x01
+    # Parameter 1 for advanced choice.
+    P1_CHOICE_CENTERED_DETAILS = 0x00
+    P1_CHOICE_BAR_LIST_DETAILS = 0x01
+    P1_CHOICE_NO_DETAILS = 0x02
+    # Parameter 1 for status with description.
+    P1_STATUS_SUCCESS = 0x00
+    P1_STATUS_FAILURE = 0x01
 
 
 class P2(IntEnum):
@@ -49,6 +59,11 @@ class InsType(IntEnum):
     TEST_USE_CASE_CHOICE_DETAILS = 0x16
     TEST_USE_CASE_REVIEW_MULTIPLE_WARNING = 0x17
     TEST_USE_CASE_ADVANCED_STREAMING_REVIEW = 0x18
+    TEST_USE_CASE_KEYBOARD = 0x19
+    TEST_USE_CASE_SKIPPABLE_STREAMING_REVIEW = 0x1A
+    TEST_USE_CASE_ADVANCED_CHOICE = 0x1B
+    TEST_USE_CASE_GENERIC_REVIEW_TITLE = 0x1C
+    TEST_USE_CASE_STATUS_DESCRIPTION = 0x1D
 
 
 class Errors(IntEnum):
@@ -201,4 +216,29 @@ class NBGLCommandSender:
     @contextmanager
     def test_choice_details(self) -> Generator[None, None, None]:
         with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_CHOICE_DETAILS) as response:
+            yield response
+
+    @contextmanager
+    def test_keyboard(self, p1: int) -> Generator[None, None, None]:
+        with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_KEYBOARD, p1=p1) as response:
+            yield response
+
+    @contextmanager
+    def test_skippable_streaming_review(self) -> Generator[None, None, None]:
+        with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_SKIPPABLE_STREAMING_REVIEW) as response:
+            yield response
+
+    @contextmanager
+    def test_advanced_choice(self, p1: int) -> Generator[None, None, None]:
+        with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_ADVANCED_CHOICE, p1=p1) as response:
+            yield response
+
+    @contextmanager
+    def test_generic_review_title(self) -> Generator[None, None, None]:
+        with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_GENERIC_REVIEW_TITLE) as response:
+            yield response
+
+    @contextmanager
+    def test_status_description(self, p1: int) -> Generator[None, None, None]:
+        with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_STATUS_DESCRIPTION, p1=p1) as response:
             yield response

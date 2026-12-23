@@ -32,3 +32,8 @@ int ui_play_sound(uint8_t tune_type);
 int ui_display_action(void);
 int ui_display_choice_details(void);
 int ui_display_review_multiple_warnings(void);
+int ui_display_keyboard(uint8_t variant);
+int ui_display_skippable_streaming_review(void);
+int ui_display_advanced_choice(uint8_t variant);
+int ui_display_generic_review_title(void);
+int ui_display_status_description(bool is_success);
