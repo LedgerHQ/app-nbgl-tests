@@ -210,6 +210,40 @@ int ui_display_advanced_streaming_review(bool is_threat) {
     return 0;
 }
 
+static void onSkippableContinue(bool askMore);
+
+static void finish_skippable_review(void) {
+#ifdef SCREEN_SIZE_WALLET
+    nbgl_useCaseReviewStreamingFinish("Sign transaction\nto send NBT", review_choice);
+#else
+    nbgl_useCaseReviewStreamingFinish("Sign transaction", review_choice);
+#endif
+}
+
+static void onSkippableContinue(bool askMore) {
+    if (!askMore) {
+        review_choice(false);
+    } else if (streaming_counter > 0) {
+        more_data_to_send();
+        nbgl_useCaseReviewStreamingContinueExt(&pairList,
+                                               onSkippableContinue,
+                                               finish_skippable_review);
+    } else {
+        finish_skippable_review();
+    }
+}
+
+int ui_display_skippable_streaming_review(void) {
+    streaming_counter = 4;
+
+    nbgl_useCaseReviewStreamingStart(TYPE_TRANSACTION | SKIPPABLE_OPERATION,
+                                     &ICON_APP,
+                                     "Review transaction\nto send NBT",
+                                     "Skippable review",
+                                     onSkippableContinue);
+    return 0;
+}
+
 static void quit_cb(void) {
     io_send_sw(SWO_CONDITIONS_NOT_SATISFIED);
     ui_menu_main();

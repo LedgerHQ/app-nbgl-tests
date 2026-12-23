@@ -33,6 +33,11 @@ typedef enum {
     TEST_USE_CASE_CHOICE_DETAILS = 0x16,
     TEST_USE_CASE_REVIEW_MULTIPLE_WARNINGS = 0x17,
     TEST_USE_CASE_ADVANCED_STREAMING_REVIEW = 0x18,
+    TEST_USE_CASE_KEYBOARD = 0x19,
+    TEST_USE_CASE_SKIPPABLE_STREAMING_REVIEW = 0x1A,
+    TEST_USE_CASE_ADVANCED_CHOICE = 0x1B,
+    TEST_USE_CASE_GENERIC_REVIEW_TITLE = 0x1C,
+    TEST_USE_CASE_STATUS_DESCRIPTION = 0x1D,
 } command_e;
 
 /**
@@ -50,6 +55,14 @@ typedef enum {
 #define P1_NAV_CONTENT_BARS          0x04
 #define P1_W3C_NO_THREAT             0x00
 #define P1_W3C_THREAT_DETECTED       0x01
+
+#define P1_KEYBOARD_BUTTON         0x00
+#define P1_KEYBOARD_SUGGESTIONS    0x01
+#define P1_CHOICE_CENTERED_DETAILS 0x00
+#define P1_CHOICE_BAR_LIST_DETAILS 0x01
+#define P1_CHOICE_NO_DETAILS       0x02
+#define P1_STATUS_SUCCESS          0x00
+#define P1_STATUS_FAILURE          0x01
 
 // Please ensure that the P1_TUNE_* values are in sync with the SDK (include/os_io_seproxyhal.h)
 #define P1_TUNE_BOOT          0x01

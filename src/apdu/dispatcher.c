@@ -178,6 +178,31 @@ int apdu_dispatcher(const command_t *cmd) {
                 return io_send_sw(SWO_INCORRECT_P1_P2);
             }
             return ui_display_review_multiple_warnings();
+        case TEST_USE_CASE_KEYBOARD:
+            if (cmd->p2 != 0) {
+                return io_send_sw(SWO_INCORRECT_P1_P2);
+            }
+            return ui_display_keyboard(cmd->p1);
+        case TEST_USE_CASE_SKIPPABLE_STREAMING_REVIEW:
+            if (cmd->p1 != 0 || cmd->p2 != 0) {
+                return io_send_sw(SWO_INCORRECT_P1_P2);
+            }
+            return ui_display_skippable_streaming_review();
+        case TEST_USE_CASE_ADVANCED_CHOICE:
+            if (cmd->p2 != 0) {
+                return io_send_sw(SWO_INCORRECT_P1_P2);
+            }
+            return ui_display_advanced_choice(cmd->p1);
+        case TEST_USE_CASE_GENERIC_REVIEW_TITLE:
+            if (cmd->p1 != 0 || cmd->p2 != 0) {
+                return io_send_sw(SWO_INCORRECT_P1_P2);
+            }
+            return ui_display_generic_review_title();
+        case TEST_USE_CASE_STATUS_DESCRIPTION:
+            if (cmd->p2 != 0 || cmd->p1 > P1_STATUS_FAILURE) {
+                return io_send_sw(SWO_INCORRECT_P1_P2);
+            }
+            return ui_display_status_description(cmd->p1 == P1_STATUS_SUCCESS);
         default:
             return io_send_sw(SWO_INVALID_INS);
     }

@@ -23,8 +23,8 @@ include $(BOLOS_SDK)/Makefile.target
 
 # Application version
 APPVERSION_M = 1
-APPVERSION_N = 1
-APPVERSION_P = 8
+APPVERSION_N = 2
+APPVERSION_P = 0
 APPVERSION = "$(APPVERSION_M).$(APPVERSION_N).$(APPVERSION_P)"
 
 # Application source files
@@ -112,8 +112,10 @@ ENABLE_NBGL_FOR_NANO_DEVICES = 1
 #         NBGL custom features         #
 ########################################
 ENABLE_NBGL_QRCODE = 1
-#ENABLE_NBGL_KEYBOARD = 1
 ENABLE_NBGL_KEYPAD = 1
+ENABLE_NBGL_KEYBOARD = 1
+# Fixed initial letter on Nano keyboards, for stable snapshots
+DEFINES += KEYBOARD_NOT_SHUFFLED
 
 ########################################
 #          Features disablers          #
