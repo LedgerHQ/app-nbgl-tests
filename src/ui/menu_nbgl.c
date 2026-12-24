@@ -30,14 +30,16 @@ extern void app_exit(void);
 //  --------------- NBGL TEST HOME PAGE -----------------------
 //  -----------------------------------------------------------
 
-#define SETTING_INFO_NB 4
+#define SETTING_INFO_NB 5
 static const char *const INFO_TYPES[SETTING_INFO_NB] = {"Version",
                                                         "Developer",
+                                                        "Copyright",
                                                         "Dummy 1",
                                                         "Dummy 2"};
 
 static const char *const INFO_CONTENTS[SETTING_INFO_NB] = {APPVERSION,
-                                                           "Ledger",
+                                                           APP_METADATA_AUTHOR,
+                                                           APP_METADATA_COPYRIGHT,
                                                            "Dummy 1 information",
                                                            "Dummy 2 information"};
 

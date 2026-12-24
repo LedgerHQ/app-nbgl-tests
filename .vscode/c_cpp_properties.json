@@ -6,8 +6,8 @@
         {
             "name": "Nano S+",
             "includePath": [
-                "${workspaceFolder}/build/flex/gen_src",
-                "${workspaceFolder}/build/stax/gen_src",
+                "${workspaceFolder}/build/flex/sdk/lib_nbgl/generated",
+                "${workspaceFolder}/build/stax/sdk/lib_nbgl/generated",
                 "${workspaceFolder}/**",
                 "${env:BOLOS_SDK}/**"
             ],

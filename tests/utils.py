@@ -3,51 +3,28 @@ from pathlib import Path
 
 
 def verify_name(name: str) -> None:
-    """Verify the app name, based on defines in Makefile
+    """Verify the app name, based on the CMakeLists.txt
 
     Args:
         name (str): Name to be checked
     """
 
-    name_str = []
-    lines = _read_makefile()
-    name_re = re.compile(r"^APPNAME\s?=\s?\"?(?P<val>[ a-zA-Z0-9_]+)\"?", re.I)
-    for line in lines:
-        info = name_re.match(line)
-        if info:
-            dinfo = info.groupdict()
-            name_str.append(dinfo["val"])
-    assert name in name_str
+    assert name in re.findall(r'set\(APPNAME\s+"([^"]+)"\)', _read_cmakelists())
 
 
 def verify_version(version: str) -> None:
-    """Verify the app version, based on defines in Makefile
+    """Verify the app version, based on the CMakeLists.txt
 
     Args:
         Version (str): Version to be checked
     """
 
-    vers_dict = {}
-    vers_str = ""
-    lines = _read_makefile()
-    version_re = re.compile(r"^APPVERSION_(?P<part>\w)\s?=\s?(?P<val>\d*)", re.I)
-    for line in lines:
-        info = version_re.match(line)
-        if info:
-            dinfo = info.groupdict()
-            vers_dict[dinfo["part"]] = dinfo["val"]
-    try:
-        vers_str = f"{vers_dict['M']}.{vers_dict['N']}.{vers_dict['P']}"
-    except KeyError:
-        pass
-    assert version == vers_str
+    match = re.search(r"project\(\S+\s+VERSION\s+(\d+\.\d+\.\d+)", _read_cmakelists())
+    assert match is not None
+    assert version == match.group(1)
 
 
-def _read_makefile() -> list[str]:
-    """Read lines from the parent Makefile"""
+def _read_cmakelists() -> str:
+    """Read the CMakeLists.txt of the app"""
 
-    parent = Path(__file__).parent.parent.resolve()
-    makefile = f"{parent}/Makefile"
-    with open(makefile, encoding="utf-8") as f_p:
-        lines = f_p.readlines()
-    return lines
+    return (Path(__file__).parent.parent.resolve() / "CMakeLists.txt").read_text(encoding="utf-8")

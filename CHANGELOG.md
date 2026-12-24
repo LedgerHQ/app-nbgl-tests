@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Configurable review, with its parameters provided in the APDU
 - Pairwise tests of the review parameters: use case, operation type, warnings, options and user decision
 
+### Changed
+
+- Build migrated from make to CMake: `cmake --preset <device>`, then `cmake --build --preset <device>`
+- App information shows the copyright, the developer and copyright coming from the build metadata
+
 ## [1.1.8] - 2026-09-25
 
 ### Added

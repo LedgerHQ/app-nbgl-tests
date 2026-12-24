@@ -27,6 +27,7 @@ def test_app_mainmenu(device: Device, navigator: Navigator, test_name: str, defa
             NavInsID.RIGHT_CLICK,
             NavInsID.RIGHT_CLICK,
             NavInsID.RIGHT_CLICK,
+            NavInsID.RIGHT_CLICK,
             NavInsID.BOTH_CLICK,
             NavInsID.RIGHT_CLICK,
         ]
@@ -47,6 +48,9 @@ def test_app_mainmenu(device: Device, navigator: Navigator, test_name: str, defa
             NavInsID.USE_CASE_SETTINGS_NEXT,
             NavInsID.USE_CASE_SETTINGS_MULTI_PAGE_EXIT,
         ]
+        # The information does not fit in two pages on these devices
+        if device.type in (DeviceType.FLEX, DeviceType.APEX_P):
+            instructions.insert(-1, NavInsID.USE_CASE_SETTINGS_NEXT)
 
     assert len(instructions) > 0
     navigator.navigate_and_compare(
