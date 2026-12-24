@@ -1,6 +1,8 @@
 #pragma once
 
 #include <stdbool.h>  // bool
+#include <stddef.h>   // size_t
+#include <stdint.h>   // uint*_t
 
 /**
  * Show main menu (ready screen, version, about, quit).
@@ -37,3 +39,4 @@ int ui_display_skippable_streaming_review(void);
 int ui_display_advanced_choice(uint8_t variant);
 int ui_display_generic_review_title(void);
 int ui_display_status_description(bool is_success);
+int ui_display_configurable_review(uint8_t *data, size_t data_len);

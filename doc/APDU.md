@@ -29,3 +29,25 @@ in the industry.
 | --- | --- | --- |
 | RData | var | Response data (can be empty) |
 | SW | 2 | Status word containing command processing status (e.g. `0x9000` for success) |
+
+## Configurable review
+
+`INS` `0x1E` starts a review whose parameters are given in `CData`, with `P1` and `P2` set to 0.
+All the fields are mandatory and 1 byte long:
+
+| Field | Values |
+| --- | --- |
+| Mode | `0`: review, `1`: light review, `2`: streaming review |
+| Operation type | `0`: transaction, `1`: message, `2`: operation |
+| Flags | bit 0: skippable, bit 1: address book |
+| Warnings | bitfield of `nbgl_warningType_t`, from bit 0 (`W3C_ISSUE_WARN`) to bit 5 (`GATED_SIGNING_WARN`) |
+| Options | bit 0: tip-box, bit 1: report provider, bit 2: report URL, bit 3: provider message, bit 4: subtitle, bit 5: finish title |
+| Number of pairs | from 1 to 12 |
+
+The tip-box is only used by the review mode, and the light review ignores the warnings.
+
+| SW | Description |
+| --- | --- |
+| `0x9000` | Review accepted |
+| `0x6985` | Review rejected |
+| `0x6A80` | Invalid parameters |
