@@ -34,14 +34,7 @@
                 "HAVE_PIEZO_SOUND",
                 "HAVE_PRINTF",
                 "PRINTF=screen_printf"
-            ],
-            "cStandard": "c11",
-            "cppStandard": "c++17",
-            "intelliSenseMode": "gcc-arm",
-            "browse": {
-                "limitSymbolsToIncludedHeaders": true,
-                "databaseFilename": ""
-            }
+            ]
         }
     ],
     "version": 4

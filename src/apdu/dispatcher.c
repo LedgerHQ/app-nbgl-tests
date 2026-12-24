@@ -203,6 +203,11 @@ int apdu_dispatcher(const command_t *cmd) {
                 return io_send_sw(SWO_INCORRECT_P1_P2);
             }
             return ui_display_status_description(cmd->p1 == P1_STATUS_SUCCESS);
+        case TEST_USE_CASE_CONFIGURABLE_REVIEW:
+            if (cmd->p1 != 0 || cmd->p2 != 0) {
+                return io_send_sw(SWO_INCORRECT_P1_P2);
+            }
+            return ui_display_configurable_review(cmd->data, cmd->lc);
         default:
             return io_send_sw(SWO_INVALID_INS);
     }

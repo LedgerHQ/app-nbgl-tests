@@ -4,6 +4,8 @@ from enum import IntEnum
 
 from ragger.backend.interface import RAPDU, BackendInterface
 
+from application_client.review_config import ReviewConfig
+
 MAX_APDU_LEN: int = 255
 
 CLA: int = 0xE0
@@ -64,10 +66,12 @@ class InsType(IntEnum):
     TEST_USE_CASE_ADVANCED_CHOICE = 0x1B
     TEST_USE_CASE_GENERIC_REVIEW_TITLE = 0x1C
     TEST_USE_CASE_STATUS_DESCRIPTION = 0x1D
+    TEST_USE_CASE_CONFIGURABLE_REVIEW = 0x1E
 
 
 class Errors(IntEnum):
     SW_DENY = 0x6985
+    SW_INCORRECT_DATA = 0x6A80
     SW_WRONG_P1P2 = 0x6A86
     SW_WRONG_DATA_LENGTH = 0x6A87
     SW_INS_NOT_SUPPORTED = 0x6D00
@@ -241,4 +245,11 @@ class NBGLCommandSender:
     @contextmanager
     def test_status_description(self, p1: int) -> Generator[None, None, None]:
         with self.backend.exchange_async(cla=CLA, ins=InsType.TEST_USE_CASE_STATUS_DESCRIPTION, p1=p1) as response:
+            yield response
+
+    @contextmanager
+    def test_configurable_review(self, config: ReviewConfig) -> Generator[None, None, None]:
+        with self.backend.exchange_async(
+            cla=CLA, ins=InsType.TEST_USE_CASE_CONFIGURABLE_REVIEW, data=config.serialize()
+        ) as response:
             yield response
